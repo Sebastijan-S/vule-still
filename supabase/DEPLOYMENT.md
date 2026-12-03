@@ -1,5 +1,15 @@
 # Primenjeni početni Supabase paket
 
+## Završna produkciona provera — 3.12.2026.
+
+Korisnik je ručno kreirao `ungurvukasin25@gmail.com` u produkcionom Supabase Auth-u (potvrđen, neanoniman nalog). Posle readback-a, zaključani `bootstrap_admin.sql` dodelio je jedino članstvo ID-ju `04885a96-877f-4ce8-85f0-714f63f1cbb7`; nije menjan status potvrde niti postojeći nalog. Stvarna serverska i browser prijava, registracija sesije, RLS članstvo, administracija, šablon i stranica lozinke prošli su na `https://vulestill.com`. Lozinka nije menjana niti upisana u fajlove, shell argumente ili Git. Nalog je privilegovano ručno pripremljen uz korisnikov izbor bez SMTP-a; ovo nije dokaz potvrde sandučeta putem mejla.
+
+Korisnik je posebno odobrio kratku probnu smenu 4.12. u Neuzinu, rezervaciju/otkazivanje i uklanjanje smene. Stvarni javni HTTP tok: dostupnost 200, kreiranje 200, korisnički termini 200, owner API za gosta 403, otkazivanje 200. Jedina rezervacija `5f25b10f-0d31-4b6a-8f23-66da3c316f39` (`Provera deploy 9d70417c`) je otkazana; istorija/stavke/audit se ne brišu. Očišćena nedelja `2026-11-30` ima draft/published `[]`, revizije 2/2, gap 0; probna smena je uklonjena normalnim owner RPC-ovima. Dve ranije fixture provere zaustavile su se pre upisa rasporeda/rezervacije (zatečen prazan nacrt i izolovani JS-realm assertion); nijedan stvarni raspored nije prepisan.
+
+Završno stanje: **5 Auth korisnika** (izvorni nalog, vlasnik, 3 označena smoke gosta), **1 otkazana / 0 aktivnih rezervacija**. Izvorni profil je neizmenjen, fingerprint `e3117595e0ed09df4a0cce5e8862d1a1`. Korisnik je tokom aktivacije sačuvao 5 stavki stvarnog šablona; sve su zadržane. Nisu kopirani korisnici, rezervacije ili raspored iz test projekta. Automatizovane sesije odjavljene su lokalno; zasebna browser sesija vlasnika ostaje aktivna. Za klijentske termine vlasnik treba da unese/objavi stvarne konkretne nedelje.
+
+Security advisor posle uključivanja gostiju ima 12 grupa nalaza: 7 RPC-only RLS INFO, 3 javna i 22 authenticated definer RPC-a, 8 upozorenja za namerno dopuštene anonymous politike (katalog, sopstveni profil/rezervacije/obaveštenja i postojeća owner provera) i isključenu leaked-password zaštitu. Nema tvrdnje o nula nalaza. Stvarni gost nema administratorsko članstvo/pristup (HTTP 403); namenske politike/RPC autorizacija nisu uklanjane. [Anon pristup i RLS](https://supabase.com/docs/guides/auth/auth-anonymous#access-control), [password zaštita](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).
+
 ## Produkciona aktivacija — 3.12.2026.
 
 Produkcija `usokysukvtgtvrtxnjai` aktivirana je posle pauze. Preflight je potvrdio tri početne migracije, pet poslovnih tabela, postojeći potvrđeni nalog `sningenia@gmail.com`, jedan profil, dve lokacije, sedam usluga i jednog staff resursa; administrator nije postojao. Prve tri migracije nisu ponavljane.
