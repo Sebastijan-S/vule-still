@@ -19,9 +19,15 @@ These commands use the root `package.json`; no subfolder setting is needed. The 
 
 Both **build variables** and **Worker runtime variables** need `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for the same chosen backend. Build variables are not automatically available to incoming Worker requests. Use only the publishable key, never an administrative/service-role key. A backend change requires a new build because the browser values are inlined. Do not copy local environment files or passwords into Git.
 
+## Production authentication
+
+The production backend `usokysukvtgtvrtxnjai` enables existing-owner email/password sign-in and the database session-access/activity checks without either temporary test flag. `/prijava` remains the contact-only guest entrance. Production password signup is rejected, including forged owner forms; owner authorization still requires a verified, non-anonymous Auth account and the singleton `admin_memberships` row. Password changes recheck the current password and membership.
+
+`VULE_AUTH_MODE=password-test` and `VULE_PHASE3_ACCESS=1` remain restricted to the test hostname and must not be set on production. `supabase/scripts/bootstrap_admin.sql` now targets `ungurvukasin25@gmail.com`, requires a verified non-anonymous account and refuses to replace another administrator. Do not run it until the production account has completed verification.
+
 ## Activation still required
 
-The current administrator and latest schema were verified only on Vule-still-test. Production schema, owner setup, authentication and recovery configuration still require their own verified activation. Do not connect the public salon domain to synthetic test data by default. The two temporary test-mode flags are deliberately restricted to the test project's hostname; do not weaken that check to enable production.
+The production schema/catalogue are installed as `20261203185543_production_booking_guest_owner`; see [deployment evidence](supabase/DEPLOYMENT.md). Anonymous sign-ins are enabled, email confirmation remains required, and no test data or assumed schedule was copied. The existing production account/profile is preserved. The user explicitly chose no SMTP: password changes after login work without email, while email recovery is unavailable. The intended owner `ungurvukasin25@gmail.com` will be provisioned through the privileged Supabase administration flow; production account/membership activation remains pending.
 
 After the chosen backend and runtime variables are ready, deploy first to the Worker preview address and verify public catalogue, sign-in, authorization, reservations, cancellation and administration. Only then connect `vulestill.com` and `www.vulestill.com` as custom domains, resolving the imported GoDaddy parking records during that step. No custom-domain routes are hardcoded in this candidate.
 

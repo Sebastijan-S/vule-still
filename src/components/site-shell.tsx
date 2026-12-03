@@ -5,12 +5,12 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { Icon } from "./icon";
 import { LogoutButton } from "./logout-button";
 import { ActivityPing } from "./activity-ping";
-import { phase3AccessEnabled } from "@/lib/auth/activity";
+import { sessionAccessEnabled } from "@/lib/auth/activity";
 import { PublicNavigation } from "./public-navigation";
 
 async function AccountNavigation() {
   const user = await getCurrentUser();
-  return user ? <>{phase3AccessEnabled() && <ActivityPing />}<Link href="/profil" prefetch={false} className="account-link"><Icon name="user" /><span>Moj profil</span></Link><LogoutButton /></> : <Link href="/prijava" prefetch={false} className="account-link"><Icon name="user" /><span>Prijavi se</span></Link>;
+  return user ? <>{sessionAccessEnabled() && <ActivityPing />}<Link href="/profil" prefetch={false} className="account-link"><Icon name="user" /><span>Moj profil</span></Link><LogoutButton /></> : <Link href="/prijava" prefetch={false} className="account-link"><Icon name="user" /><span>Prijavi se</span></Link>;
 }
 export function Header() {
   return <header className="site-header"><div className="container header-inner"><Link href="/" aria-label="Vule Still — početna" className="brand"><Image src="/brand/logo.webp" width={110} height={64} alt="Vule Still" priority /></Link><PublicNavigation account={<Suspense fallback={<span className="nav-loading" aria-label="Provera prijave…" />}><AccountNavigation /></Suspense>} /></div></header>;

@@ -1,5 +1,33 @@
 # Primenjeni početni Supabase paket
 
+## Produkciona aktivacija — 3.12.2026.
+
+Produkcija `usokysukvtgtvrtxnjai` aktivirana je posle pauze. Preflight je potvrdio tri početne migracije, pet poslovnih tabela, postojeći potvrđeni nalog `sningenia@gmail.com`, jedan profil, dve lokacije, sedam usluga i jednog staff resursa; administrator nije postojao. Prve tri migracije nisu ponavljane.
+
+Posle izričitog korisničkog odobrenja produkcionog paketa, cloud migracija **`20261203185543_production_booking_guest_owner`** atomski je primenila sledeće postojeće lokalne izvore redom:
+
+1. `20261102180000_account_activity`
+2. `20261102210000_schedule_foundation`
+3. `20261102220000_availability_context`
+4. `20261103120000_booking_transactions`
+5. `20261103180000_customer_notifications`
+6. `20261103190000_reviewed_confirmation`
+7. `20261103200000_owner_reservations`
+8. `20261103215701_owner_schedule_template`
+9. `20261103221012_owner_template_safe_replace`
+10. `20261114202643_guest_contact_booking`
+11. `20261125131831_withdraw_premium_services`
+12. `20261125173402_multiple_service_reservations`
+13. `20261203174335_remove_automatic_location_gap`
+
+Jedina razlika u odnosu na ove izvore: iz `schedule_foundation` izostavljen je početni INSERT podrazumevanog rasporeda u `schedule_templates`. Produkcioni raspored i šablon počinju prazni; nijedan testni raspored, korisnik ili rezervacija nije kopiran. Granice transakcija izvora objedinjene su u jednu transakciju. Ne primenjivati ove izvore ponovo na produkciju zato što su u cloud istoriji evidentirani pod jednom verzijom.
+
+Readback: sačuvan jedan Auth korisnik i neizmenjen postojeći profil (fingerprint prethodnih kolona `e3117595e0ed09df4a0cce5e8862d1a1`), 0 administratora, 0 rezervacija, 0 nedelja, 0 stavki šablona, gap 0. Aktivne standardne usluge traju 20/20/30/10 minuta; premium ostaje neaktivan. Rezervisanje je omogućeno samo za Neuzin. Sve public tabele imaju RLS. Anonymous sign-ins uključen kroz dashboard; Confirm email ostaje uključen i potvrđen javnim Auth settings endpointom. Postojeće članstvo ne dodeljuje se automatski.
+
+Security advisor: sedam INFO nalaza za namerno zaključane RPC-only tabele, tri javna i 22 authenticated SECURITY DEFINER RPC upozorenja i isključena leaked-password zaštita. Javni RPC-ovi čitaju objavljeni raspored/dostupnost; writer-i i owner RPC-ovi zadržavaju provere sesije i ovlašćenja. Objašnjenja: [RPC-only RLS](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy), [RPC grantovi](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable), [password zaštita](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).
+
+Traženi produkcioni vlasnik `ungurvukasin25@gmail.com` još nije kreiran/potvrđen niti mu je dodeljeno članstvo. Korisnik je izričito izabrao rad bez SMTP-a i ručnu pripremu produkcionog naloga kroz privilegovani Supabase admin tok. Promena lozinke posle prijave radi bez SMTP-a; email oporavak nije dostupan. Globalna potvrda emaila ostaje uključena. Privilegovano kreiranje naloga ne treba predstavljati kao potvrdu vlasništva nad sandučetom putem mejla.
+
 ## Administracija i uklanjanje automatskog razmaka — 3.12.2026.
 
 Samo **Vule-still-test**: lokalna migracija `20261203174335_remove_automatic_location_gap.sql` primenjena je preko povezanog Supabase alata kao **`20261203174829_remove_automatic_location_gap`**. Zadržane su kompatibilne RPC signature, JSON polja i ACL; gap vrednosti i nove podrazumevane vrednosti su 0, a upisi starijih klijenata ne mogu vratiti skriven razmak. Validacija smena/susednih nedelja odbija stvarno preklapanje, bez automatskog vremena putovanja. Rokovi i zaštita rezervacija pri objavi nisu menjani.

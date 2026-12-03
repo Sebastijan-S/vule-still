@@ -8,3 +8,11 @@ export function passwordTestMode(): boolean {
   }
   return true;
 }
+
+// Production supports existing owner accounts only. Test signup stays behind
+// its original project-restricted flag; this does not grant owner membership.
+export function ownerPasswordEnabled(): boolean {
+  const testMode = passwordTestMode();
+  const hostname = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://invalid.local").hostname;
+  return testMode || hostname === "usokysukvtgtvrtxnjai.supabase.co";
+}

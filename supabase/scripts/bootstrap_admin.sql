@@ -6,7 +6,7 @@ lock table public.admin_memberships in exclusive mode;
 
 do $$
 declare
-  admin_email constant text := 'sekosansebastijan@gmail.com';
+  admin_email constant text := 'ungurvukasin25@gmail.com';
   target_id uuid;
   existing_id uuid;
   matching_accounts integer;
@@ -14,7 +14,7 @@ begin
   select count(*) into matching_accounts
   from auth.users
   where lower(email) = lower(admin_email)
-    and email_confirmed_at is not null;
+    and email_confirmed_at is not null and is_anonymous is false;
 
   if matching_accounts <> 1 then
     raise exception 'Expected exactly one verified Auth account for %, found %. Complete email verification first.',
@@ -24,7 +24,7 @@ begin
   select id into target_id
   from auth.users
   where lower(email) = lower(admin_email)
-    and email_confirmed_at is not null;
+    and email_confirmed_at is not null and is_anonymous is false;
 
   select user_id into existing_id
   from public.admin_memberships

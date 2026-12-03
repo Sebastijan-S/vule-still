@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getSupabaseEnvironment } from "@/lib/supabase/environment";
-import { passwordTestMode } from "@/lib/auth/mode";
+import { ownerPasswordEnabled, passwordTestMode } from "@/lib/auth/mode";
 import { ensureSessionAccess } from "@/lib/auth/activity";
 import { normalizeEmail, profileComplete, readText } from "@/lib/auth/validation";
 import { accountReturnTo } from "@/lib/auth/navigation";
@@ -12,11 +12,11 @@ import { isOwnerDestination } from "@/lib/auth/owner-paths";
 export type PasswordState = { error?: string; message?: string; email?: string };
 
 export async function authenticatePassword(_previous: PasswordState, form: FormData): Promise<PasswordState> {
-  if (!passwordTestMode()) return { error: "Ovaj način prijave nije dostupan." };
   const email = normalizeEmail(readText(form.get("email")));
   const password = form.get("password");
   const intent = readText(form.get("intent"));
   const ownerEntry = form.get("owner_entry") === "1";
+  if (!passwordTestMode() && (!ownerEntry || !ownerPasswordEnabled())) return { error: "Ovaj način prijave nije dostupan." };
   if (ownerEntry && intent !== "signin") return { error: "Vlasnički pristup se dodeljuje zasebno. Prijavi se postojećim nalogom." };
   if (!email) return { error: "Unesi ispravnu imejl adresu." };
   if (intent !== "signup" && intent !== "signin") return { email, error: "Izaberi prijavu ili registraciju." };
@@ -45,7 +45,11 @@ export async function authenticatePassword(_previous: PasswordState, form: FormD
     return { email, error: intent === "signin" ? "Imejl ili lozinka nisu ispravni." : "Registracija nije uspela. Pokušaj drugu adresu ili se prijavi." };
   }
   if (!result.data.session || !result.data.user) {
-    return { email, error: "Sesija nije uspostavljena. Proveri podešavanja test projekta." };
+    return { email, error: "Sesija nije uspostavljena. Pokušaj ponovo." };
+  }
+  if (result.data.user.is_anonymous || !result.data.user.email_confirmed_at) {
+    await supabase.auth.signOut({ scope: "local" });
+    return { email, error: "Prvo potvrdi imejl adresu administratorskog naloga." };
   }
   if (!await ensureSessionAccess()) return { email, error: "Pristup nalogu je istekao. Prijavi se ponovo." };
   const next = await accountReturnTo(form.get("next"), result.data.user.id);
