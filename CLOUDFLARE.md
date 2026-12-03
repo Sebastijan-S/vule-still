@@ -10,7 +10,7 @@ The two apex GoDaddy parking A records (`15.197.148.33`, `3.33.130.190`) and the
 
 Hosted Workers browser checks passed: public catalogue, anonymous contact entry, profile save, appointments and owner denial for the guest. One clearly marked smoke-test guest exists, with no bookings. The original production account/profile is preserved. Owner creation/membership/login and real booking/cancellation smoke checks are still pending; the production schedule/template are empty. The Supabase dashboard is prepared for user entry of the chosen owner password; no password was written to a file or Git.
 
-This release used local build/CLI deployment. The GitHub build form is still unsubmitted; the settings below describe the intended continuous-deployment setup, not a verified active Git build. Do not create a second Worker from that old form now that `vule-still` exists. Future Git integration should be attached to this existing Worker.
+The initial release used local build/CLI deployment. With explicit user approval, the existing Worker is now connected to `Sebastijan-S/vule-still`, branch `main`, using the dedicated `vule-still-build` token. The commands/root below, Node 24 and both production publishable build variables were saved and read back independently from runtime variables. The old Create app form was replaced with the existing Worker's dashboard; no second Worker was created. The first Git-triggered build is being verified.
 
 ## Git build settings
 
