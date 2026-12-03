@@ -4,11 +4,12 @@ Lokalni testni ulaz: **http://127.0.0.1:3100/administrator**. Otvori u Google Ch
 
 Prijavi se postojećim vlasničkim nalogom. Važi trenutna testna prijava imejlom i lozinkom. Registracija običnog naloga i poznavanje direktnog linka ne daju vlasnička prava. Vlasništvo se proverava na serveru i u bazi; dodela ili prenos vlasništva nisu samostalna registracija. Telefon + lozinka ostaje zaseban završni posao.
 
-Administratorsko zaglavlje ima tri odeljka, bez javnih sekcija sajta:
+Administratorsko zaglavlje ima četiri odeljka, bez javnih sekcija sajta:
 
 1. **Rezervacije:** odaberi datum, dan ili sedam dana od tog datuma. „Danas“/„Sutra“ ubrzavaju izbor. Filter istorije ima **Obe lokacije**, **Zrenjanin** i **Neuzin**, nezavisno od toga gde je novo zakazivanje otvoreno. Kartica pokazuje interval, lokaciju, osobu, kontakt, status, sve sačuvane usluge i ukupno trajanje; „Detalji i kontakt“ otvara dodatne podatke. Jedan frizer je zajednički za obe lokacije.
 2. **Radno vreme:** na telefonu u polju **Izabrani dan** odaberi dan konkretne nedelje. Ispod se prikazuju smene i tačne pauze za svaku lokaciju, ili oznaka „Neradno“. Koristi **Izmeni smenu** ili **+ Dodaj smenu** uz lokaciju, bez vodoravnog pomeranja mreže. Na računaru ostaju dva nedeljna kalendara; klikni smenu ili **+** u zaglavlju dana. Ovo uređuje radno vreme, ne pravi rezervaciju klijenta.
-3. **Uobičajena nedelja:** izmeni podrazumevane smene, pauze i razmak za buduće nacrte. Podržani su svi dani, uključujući nedelju. Šablon ima jednu smenu po lokaciji i danu; više konkretnih smena dodaje se u kalendaru nedelje.
+3. **Uobičajena nedelja:** izmeni podrazumevane smene i pauze za buduće nacrte. Podržani su svi dani, uključujući nedelju. Šablon ima jednu smenu po lokaciji i danu; više konkretnih smena dodaje se u kalendaru nedelje. Prelaz između lokacija određuješ početkom i krajem smena; nema automatskog dodatnog razmaka.
+4. **Promena lozinke:** unesi trenutnu lozinku i dva puta novu (najmanje 8 znakova), pa pritisni **Sačuvaj novu lozinku**. Promena je opciona. Sledeća prijava koristi novu lozinku. Ovaj ekran i radnja dostupni su samo administratoru.
 
 ## Ručni klijent, pomeranje i otkazivanje
 
@@ -35,7 +36,7 @@ Radnje imaju četiri različita značenja:
 
 - **Primeni u šablonu:** zatvara dijalog i primenjuje lokalnu izmenu uobičajene nedelje. Zatim posebno pritisni **Sačuvaj uobičajenu nedelju**.
 - **Primeni u nacrtu:** zatvara dijalog i primenjuje lokalnu izmenu konkretne nedelje. Još ništa nije sačuvano na serveru.
-- **Sačuvaj nacrt:** čuva smene i razmak obe lokacije. Korisnicima i dalje važi prethodno objavljen raspored.
+- **Sačuvaj nacrt:** čuva smene obe lokacije. Korisnicima i dalje važi prethodno objavljen raspored.
 - **Objavi nedelju:** objavljuje prethodno sačuvan nacrt za obe lokacije. Tek objava menja dostupnost termina na lokacijama otvorenim za zakazivanje.
 
 Oznaka razlikuje **Nesačuvane izmene**, **Sačuvan nacrt ima neobjavljene izmene**, neobjavljenu nedelju i nacrt koji odgovara objavljenom rasporedu. **Nacrt**/**Objavljeno** služe za poređenje istog izabranog dana; objavljeni prikaz je samo za čitanje. Za čuvanje ili objavu vrati se na nacrt. Dok postoje nesačuvane izmene, objava je onemogućena. Razmak između lokacija je podrazumevano 60 minuta i može se promeniti, uključujući 0, uz proveru zajedničkog frizera.
@@ -50,4 +51,4 @@ U **Uobičajena nedelja** izmeni željeni dan/lokaciju, dodaj pauzu ili ukloni s
 
 Na telefonu i računaru proveri zaseban ulaz i navigaciju, dnevni/sedmodnevni pregled, ručni unos samo sa imenom, pomeranje na drugi datum, potvrdu otkazivanja, nedeljnu smenu/pauzu i razliku između šablona, nacrta i objave. Korisničko prihvatanje još nije evidentirano.
 
-Rezultati automatizovanih i stvarnih provera: [rezultati](../vule-still/supabase/tests/RESULTS.md). Stanje i predaja: [plan faza](../PHASE_PLAN.md). Koraci 7–8 i proverena sigurnosna nadogradnja odobreni su za commit/push. Faza 11, završni Auth i produkciona aktivacija ostaju odvojeni poslovi; javna aktivacija nije deo ove predaje.
+Rezultati automatizovanih i stvarnih provera: [rezultati](../supabase/tests/RESULTS.md). Stanje i predaja: [plan faza](../PHASE_PLAN.md). Koraci 7–8 i proverena sigurnosna nadogradnja odobreni su za commit/push. Faza 11, završni Auth i produkciona aktivacija ostaju odvojeni poslovi; javna aktivacija nije deo ove predaje.
