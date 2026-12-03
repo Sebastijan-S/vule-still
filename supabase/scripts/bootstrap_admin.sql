@@ -1,6 +1,6 @@
--- Privileged, manual setup AFTER this account completes email verification.
+-- Privileged setup AFTER Auth confirmation or approved admin provisioning.
 -- Not a schema migration, seed, signup hook or public RPC.
--- Never insert Auth users or mark an email verified to make this script pass.
+-- This script never creates Auth users or changes confirmation status.
 begin;
 lock table public.admin_memberships in exclusive mode;
 

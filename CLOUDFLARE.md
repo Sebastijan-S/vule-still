@@ -1,6 +1,16 @@
 # Cloudflare Workers
 
-The Next.js app is at the repository root. Cloudflare DNS is active for `vulestill.com`; the Worker and custom domains have not been deployed from this workspace.
+The Next.js app is at the repository root. The production Worker is live at [vulestill.com](https://vulestill.com), [www.vulestill.com](https://www.vulestill.com) and [workers.dev](https://vule-still.sekosansebastijan.workers.dev).
+
+## Current release — 3 December 2026
+
+Direct Wrangler deployment succeeded with production build values and the same two publishable runtime bindings. Current hosted version: `b4775e31-4e88-47be-974c-6d9a1bb2b816`; startup 187 ms, bundle gzip 1902.67 KiB. Wrangler OAuth credentials use the encrypted config/Windows Credential Manager, not plaintext. Ignored `.wrangler/deploy-production.json` holds the local deployment configuration; it contains no owner password or administrative Supabase key.
+
+The two apex GoDaddy parking A records (`15.197.148.33`, `3.33.130.190`) and the old `www` CNAME were removed with explicit user approval. Worker custom domains replaced them; `_domainconnect` and `_dmarc` were preserved. No SSL protection was reduced. Apex HTTPS/public pages/catalogue/login passed ordinary fetch checks. Public DNS resolves `www`; its homepage, owner login and catalogue return 200 with valid TLS using the public DNS answers. The workstation resolver initially retained a negative `www` cache after record replacement.
+
+Hosted Workers browser checks passed: public catalogue, anonymous contact entry, profile save, appointments and owner denial for the guest. One clearly marked smoke-test guest exists, with no bookings. The original production account/profile is preserved. Owner creation/membership/login and real booking/cancellation smoke checks are still pending; the production schedule/template are empty. The Supabase dashboard is prepared for user entry of the chosen owner password; no password was written to a file or Git.
+
+This release used local build/CLI deployment. The GitHub build form is still unsubmitted; the settings below describe the intended continuous-deployment setup, not a verified active Git build. Do not create a second Worker from that old form now that `vule-still` exists. Future Git integration should be attached to this existing Worker.
 
 ## Git build settings
 
@@ -23,7 +33,7 @@ Both **build variables** and **Worker runtime variables** need `NEXT_PUBLIC_SUPA
 
 The production backend `usokysukvtgtvrtxnjai` enables existing-owner email/password sign-in and the database session-access/activity checks without either temporary test flag. `/prijava` remains the contact-only guest entrance. Production password signup is rejected, including forged owner forms; owner authorization still requires a verified, non-anonymous Auth account and the singleton `admin_memberships` row. Password changes recheck the current password and membership.
 
-`VULE_AUTH_MODE=password-test` and `VULE_PHASE3_ACCESS=1` remain restricted to the test hostname and must not be set on production. `supabase/scripts/bootstrap_admin.sql` now targets `ungurvukasin25@gmail.com`, requires a verified non-anonymous account and refuses to replace another administrator. Do not run it until the production account has completed verification.
+`VULE_AUTH_MODE=password-test` and `VULE_PHASE3_ACCESS=1` remain restricted to the test hostname and must not be set on production. `supabase/scripts/bootstrap_admin.sql` now targets `ungurvukasin25@gmail.com`, requires a confirmed non-anonymous Auth account and refuses to replace another administrator. It never creates users or changes confirmation status.
 
 ## Activation still required
 
