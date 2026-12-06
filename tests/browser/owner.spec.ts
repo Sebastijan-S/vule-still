@@ -40,7 +40,7 @@ test("owner manual booking/edit/cancel and conflicting schedule publication; ord
     page.once("dialog", d => d.accept()); await card.getByRole("button", { name: "Otkaži termin", exact: true }).click(); await expect(card).toContainText("Otkazana");
     console.log("Owner E2E: create, edit and regular cancellation passed");
     const locationFilter = page.getByRole("combobox", { name: "Filter lokacije", exact: true });
-    await locationFilter.selectOption({ label: "Neuzin" }); await expect(card).toHaveCount(0); await locationFilter.selectOption({ label: "Obe lokacije" });
+    await locationFilter.selectOption({ label: "Neuzina" }); await expect(card).toHaveCount(0); await locationFilter.selectOption({ label: "Obe lokacije" });
     console.log("Owner E2E: location filters passed");
     await page.getByRole("button", { name: "Dodaj ručni termin", exact: true }).click(); await page.getByLabel("Ime osobe koja dolazi", { exact: true }).fill(`${tag} schedule`); await expect(page.locator(".owner-form .slot-options input[type=radio]").first()).toBeVisible(); await page.locator(".owner-form .slot-options input[type=radio]").first().click(); await page.getByRole("button", { name: "Potvrdi ručni termin", exact: true }).click(); await expect(page.locator(".form-success")).toContainText("Ručni termin je potvrđen");
     const protectedRow = (await ownerRows()).find((r: { attendee_name: string; status: string }) => r.attendee_name === `${tag} schedule` && r.status === "confirmed"); expect(protectedRow).toBeTruthy();

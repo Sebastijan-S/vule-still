@@ -14,7 +14,7 @@ import {
 } from "../src/lib/auth/validation.ts";
 
 test("return destinations stay on approved local routes", () => {
-  assert.equal(safeReturnTo("/rezervacija?lokacija=neuzin#termin"), "/rezervacija?lokacija=neuzin#termin");
+  assert.equal(safeReturnTo("/rezervacija?lokacija=neuzina#termin"), "/rezervacija?lokacija=neuzina#termin");
   assert.equal(safeReturnTo("/administrator/lozinka"), "/administrator/lozinka");
   for (const value of ["https://evil.example", "//evil.example", "/\\evil.example", "/admin", "/profil\nLocation: https://evil.example", "javascript:alert(1)"]) {
     assert.equal(safeReturnTo(value), "/moji-termini");

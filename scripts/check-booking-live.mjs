@@ -93,7 +93,7 @@ try {
       }
     }
     const locations=await rows(alice,"locations"),services=await rows(alice,"services");
-    const zr=locations.find(l=>l.slug==="zrenjanin"),ne=locations.find(l=>l.slug==="neuzin");
+    const zr=locations.find(l=>l.slug==="zrenjanin"),ne=locations.find(l=>l.slug==="neuzina");
     const service=services.find(s=>s.duration_minutes===20 && s.is_active),premium=services.find(s=>s.duration_minutes===40 && s.is_active);
     assert.ok(zr && ne && service && premium);
     const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Belgrade",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());

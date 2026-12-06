@@ -31,8 +31,8 @@ for (const width of [360, 390, 768, 1280]) test(`home order, available location 
     await expect(row).toHaveAccessibleName(/.+ \d+ min$/);
   }
   const cards = page.locator(".location-card");
-  await expect(cards.first().getByRole("heading")).toHaveText("Neuzin.");
-  await expect(cards.first().getByRole("link")).toHaveAttribute("href", "/rezervacija?lokacija=neuzin");
+  await expect(cards.first().getByRole("heading")).toHaveText("Neuzina.");
+  await expect(cards.first().getByRole("link")).toHaveAttribute("href", "/rezervacija?lokacija=neuzina");
   await expect(cards.last().getByRole("heading")).toHaveText("Zrenjanin.");
   await expect(cards.last().getByRole("link")).toHaveCount(0);
   expect((await cards.last().boundingBox())!.height).toBeLessThan((await cards.first().boundingBox())!.height);

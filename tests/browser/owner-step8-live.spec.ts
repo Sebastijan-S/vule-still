@@ -26,10 +26,10 @@ for (const contact of [false, true]) test(`UI8 live manual ${contact ? "phone" :
     await page.getByRole("button", { name: "Dodaj ručni termin", exact: true }).click();
     await page.getByLabel("Ime osobe koja dolazi", { exact: true }).fill(tag);
     if (contact) await page.getByLabel("Telefon gosta (opciono)").fill("0641234567");
-    await expect(page.getByRole("combobox", { name: "Lokacija rezervacije", exact: true }).locator("option")).toHaveText(["Neuzin"]);
+    await expect(page.getByRole("combobox", { name: "Lokacija rezervacije", exact: true }).locator("option")).toHaveText(["Neuzina"]);
     await page.getByRole("checkbox", { name: "Klasično šišanje 20 min", exact: true }).check(); await page.getByRole("checkbox", { name: "Brada 10 min", exact: true }).check();
     await page.getByLabel("Datum rezervacije", { exact: true }).fill(date);
-    await expect(page.getByRole("radio").first(), "Existing published Neuzin shift and free 30 minutes required; do not prepare schedule automatically").toBeVisible();
+    await expect(page.getByRole("radio").first(), "Existing published Neuzina shift and free 30 minutes required; do not prepare schedule automatically").toBeVisible();
     await page.getByRole("radio").first().check(); await expect(page.locator(".owner-form")).toContainText("ukupno 30 min");
     await page.getByRole("button", { name: "Potvrdi ručni termin", exact: true }).click(); await expect(page.locator(".form-success")).toContainText("Ručni termin je potvrđen");
     const booked = (await rows()).find(row => row.attendee_name === tag)!;
@@ -59,12 +59,12 @@ for (const contact of [false, true]) test(`UI8 live manual ${contact ? "phone" :
   }
 });
 
-test("UI8 live historical Zrenjanin and Neuzin filters preserve all saved services", async ({ page }) => {
+test("UI8 live historical Zrenjanin and Neuzina filters preserve all saved services", async ({ page }) => {
   expect(new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!).hostname).toBe("xfbjgxtgvlyndonhlupm.supabase.co");
   const fixture = JSON.parse(await readFile(".env.phase6-state.local", "utf8")).owner;
   expect(fixture.email).toMatch(/^vule-phase6-owner-.+@example\.invalid$/);
   await page.goto("/administrator"); await page.getByLabel("Imejl adresa").fill(fixture.email); await page.getByLabel("Lozinka", { exact: true }).fill(fixture.password); await page.getByRole("button", { name: "Prijavi se", exact: true }).click();
-  for (const [date, location, other] of [["2026-11-04", "Zrenjanin", "Neuzin"], ["2026-11-16", "Neuzin", "Zrenjanin"]]) {
+  for (const [date, location, other] of [["2026-11-04", "Zrenjanin", "Neuzina"], ["2026-11-16", "Neuzina", "Zrenjanin"]]) {
     await page.getByLabel("Datum pregleda", { exact: true }).fill(date);
     await page.getByRole("combobox", { name: "Filter lokacije", exact: true }).selectOption({ label: location });
     await expect(page.locator(".appointment-card").first()).toBeVisible();

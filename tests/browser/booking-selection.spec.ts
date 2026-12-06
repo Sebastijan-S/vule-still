@@ -26,7 +26,7 @@ for (const width of [360,390,1280]) test(`multi selection, zero selection, retai
   await page.goto("/rezervacija");
   await expect(page.getByRole("heading",{name:"Usluge",exact:true})).toBeVisible();
   await expect(page.getByRole("button",{name:"Izaberi vreme",exact:true})).toBeDisabled();
-  await expect(page.getByRole("button",{name:"Neuzin",exact:true})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Neuzina",exact:true})).toHaveCount(0);
   await page.getByRole("checkbox",{name:"Brada 10 min",exact:true}).check();
   await page.getByRole("checkbox",{name:"Brada 10 min",exact:true}).uncheck();
   await expect(page.getByRole("status")).toContainText("Ukupno trajanje: 0 min");
@@ -86,7 +86,7 @@ test("withdrawn part preserves remainder, date and review gate across refresh", 
   const saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem("vule-booking-selection")!));
   expect(saved.services).toEqual([haircut]); expect(saved.start).toBe(""); expect(saved.other).toBe(true); expect(saved.attendee).toBe("UI3 osoba");
 });
-for (const link of ["/rezervacija", "/rezervacija?lokacija=neuzin&usluga=brada"]) test(`legacy scalar draft remains readable through ${link}`, async ({page}) => {
+for (const link of ["/rezervacija", "/rezervacija?lokacija=neuzina&usluga=brada"]) test(`legacy scalar draft remains readable through ${link}`, async ({page}) => {
   await mockTimes(page); await page.goto("/rezervacija"); await expect(page.getByRole("heading",{name:"Usluge",exact:true})).toBeVisible();
   await page.evaluate(({location,service,date})=>sessionStorage.setItem("vule-booking-selection",JSON.stringify({location,service,date,start:`${date}T15:00:00.000Z`})),{location,service:beard,date:today()});
   await page.goto(link); await expect(page.getByRole("heading",{name:"Izaberi datum i vreme",exact:true})).toBeVisible();

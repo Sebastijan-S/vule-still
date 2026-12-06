@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateAvailability, localMinuteInstants, isCalendarDate } from "../src/lib/availability.ts";
 
-const location = "zrenjanin", other = "neuzin", day = "2026-11-02";
+const location = "zrenjanin", other = "neuzina", day = "2026-11-02";
 const instant = (date, minute) => new Date(localMinuteInstants(date, minute)[0]).toISOString();
 const shift = (start = 600, end = 900, overrides = {}) => ({ date: day, location_id: location, start_minute: start, end_minute: end, breaks: [], ...overrides });
 const context = (minutes = 20, overrides = {}) => ({ server_time: instant(day, 480), service: { minutes, active: true }, week: { entries: [shift()], travel_gap_minutes: 60, revision: 1 }, occupied: [], ...overrides });
@@ -12,7 +12,7 @@ test("PRD: Zrenjanin 20 and 40 minute sequences fit the entire shift", () => {
   const twenty = run(); assert.equal(twenty.slots.length, 15); assert.equal(times(twenty)[0], "10:00"); assert.equal(times(twenty).at(-1), "14:40");
   assert.deepEqual(times(run(context(40))), ["10:00", "10:40", "11:20", "12:00", "12:40", "13:20", "14:00"]);
 });
-test("PRD: Neuzin 40 minute sequence", () => {
+test("PRD: Neuzina 40 minute sequence", () => {
   const c = context(40); c.week.entries = [shift(1020, 1200, { location_id: other })];
   assert.deepEqual(times(run(c, day, other)), ["17:00", "17:40", "18:20", "19:00"]);
 });

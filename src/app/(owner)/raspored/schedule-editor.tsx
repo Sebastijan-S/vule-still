@@ -9,6 +9,12 @@ export type Shift = { date: string; location_id: string; start_minute: number; e
 type Week = { draft: Shift[]; draft_revision: number; published: Shift[] | null; published_revision: number; travel_gap_minutes: number; published_gap_minutes: number | null };
 type Location = { id: string; name: string };
 type Editing = { index: number | null; shift: Shift };
+export function defaultShiftMinutes(locationId: string) {
+  const neuzinaLocationId = "10000000-0000-4000-8000-000000000002";
+  return locationId === neuzinaLocationId
+    ? { start_minute: 1020, end_minute: 1200 }
+    : { start_minute: 600, end_minute: 900 };
+}
 const labels = ["Ponedeljak", "Utorak", "Sreda", "Četvrtak", "Petak", "Subota", "Nedelja"];
 const shortLabels = ["Pon", "Uto", "Sre", "Čet", "Pet", "Sub", "Ned"];
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -150,8 +156,7 @@ export function ScheduleEditor({ locations }: { locations: Location[] }) {
     } finally { setBusy(false); }
   }
   function addShift(date: string, location: Location) {
-    const start = location.name === "Neuzin" ? 1020 : 600;
-    setEditing({ index: null, shift: { date, location_id: location.id, start_minute: start, end_minute: location.name === "Neuzin" ? 1200 : 900, breaks: [] } });
+    setEditing({ index: null, shift: { date, location_id: location.id, ...defaultShiftMinutes(location.id), breaks: [] } });
   }
   const entries = view === "draft" ? draft : week?.published ?? [];
   const startHour = Math.min(8, ...entries.map(s => Math.floor(s.start_minute / 60)));
@@ -174,7 +179,7 @@ export function ScheduleEditor({ locations }: { locations: Location[] }) {
     <p><Link className="outline-link" href="/administrator/sablon">Izmeni uobičajenu nedelju za buduće nacrte</Link></p>
     <div className="schedule-toolbar"><div className="schedule-week-nav"><button type="button" className="calendar-icon-button" aria-label="Prethodna nedelja" disabled={busy || loading} onClick={() => changeWeek(addDays(monday, -7))}>←</button><label className="schedule-date-label"><span>Izaberi nedelju</span><input type="date" value={monday} disabled={busy || loading} onChange={e => changeWeek(e.target.value)} /></label><button type="button" className="calendar-icon-button" aria-label="Sledeća nedelja" disabled={busy || loading} onClick={() => changeWeek(addDays(monday, 7))}>→</button></div><p className="schedule-week-range" aria-live="polite"><time dateTime={monday}>{dateLabel(monday)}</time><span aria-hidden="true"> — </span><time dateTime={addDays(monday, 6)}>{dateLabel(addDays(monday, 6))}</time></p></div>
     {error && <div className="form-error" role="alert">{error}{!week && <button className="text-button" type="button" onClick={() => { setLoading(true); setError(""); setReload(n => n + 1); }}>Pokušaj ponovo</button>}</div>}{message && <p className="form-success" role="status">{message}</p>}
-    {loading ? <p className="page-loading" role="status">Učitavamo kalendare…</p> : !week ? !error && <div className="empty-state"><h2>Nedelja još nije pripremljena.</h2><p>Pripremi kalendare za Zrenjanin i Neuzin iz početnog šablona. Nedelja ostaje zatvorena dok je ne objaviš.</p><button className="button" disabled={busy} onClick={prepare}>Pripremi nedelju</button></div> : <>
+    {loading ? <p className="page-loading" role="status">Učitavamo kalendare…</p> : !week ? !error && <div className="empty-state"><h2>Nedelja još nije pripremljena.</h2><p>Pripremi kalendare za Zrenjanin i Neuzinu iz početnog šablona. Nedelja ostaje zatvorena dok je ne objaviš.</p><button className="button" disabled={busy} onClick={prepare}>Pripremi nedelju</button></div> : <>
       <div className="schedule-meta"><div className="schedule-view" aria-label="Verzija rasporeda"><button type="button" aria-pressed={view === "draft"} onClick={() => setView("draft")}>Nacrt</button><button type="button" aria-pressed={view === "published"} onClick={() => setView("published")}>Objavljeno</button></div>{(dirty || unpublished || !week.published) && <span role="status" className="schedule-badge is-dirty">{dirty ? "Nesačuvane izmene" : !week.published ? "Nedelja još nije objavljena" : "Sačuvan nacrt ima neobjavljene izmene"}</span>}</div>
       {view === "published" && !week.published ? <div className="empty-state"><h2>Raspored još nije objavljen.</h2><p>Vrati se na nacrt, sačuvaj izmene i objavi nedelju.</p></div> : <>{daySchedule}<div className="location-calendars">{locations.map((location, locationIndex) => <section key={location.id} className={`location-calendar location-calendar-${locationIndex}`} aria-labelledby={`calendar-${location.id}`}>
         <div className="calendar-heading"><div><p className="eyebrow">LOKACIJA {pad(locationIndex + 1)}</p><h2 id={`calendar-${location.id}`}>{location.name}</h2></div><p>{view === "draft" ? "Nacrt nedelje" : "Objavljeni raspored"}</p></div>

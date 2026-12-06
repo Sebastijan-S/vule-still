@@ -34,7 +34,7 @@ try {
   await db.query("insert into public.admin_memberships(user_id) values($1)",[owner]);
   await db.query("update public.profiles set booking_blocked=true where id=$1",[blocked]);
   const locs=(await db.query("select id,slug from public.locations")).rows;
-  const zr=locs.find(l=>l.slug==="zrenjanin").id, ne=locs.find(l=>l.slug==="neuzin").id;
+  const zr=locs.find(l=>l.slug==="zrenjanin").id, ne=locs.find(l=>l.slug==="neuzina").id;
   const services=(await db.query("select * from public.services order by duration_minutes")).rows;
   const svc=services.find(s=>s.duration_minutes===20), premium=services.find(s=>s.duration_minutes===40);
   const { day,week }=(await db.query("with d as (select (clock_timestamp() at time zone 'Europe/Belgrade')::date+1 as day) select (case when extract(isodow from day)=7 then day+1 else day end)::text as day,date_trunc('week',case when extract(isodow from day)=7 then day+1 else day end)::date::text as week from d")).rows[0];

@@ -26,10 +26,10 @@ async function mockTimes(page: Page) {
 }
 function appointment(minutes: number, overrides: Partial<Appointment> = {}): Appointment {
   const start = Date.parse(stamp) + minutes * 60000;
-  return { id: randomUUID(), status: "confirmed", service_id: haircut, service_name: "Klasično šišanje + Brada", duration_minutes: 30, starts_at: new Date(start).toISOString(), ends_at: new Date(start + 30 * 60000).toISOString(), location_id: "10000000-0000-4000-8000-000000000002", location_name: "Neuzin", attendee_name: "UI7 druga osoba", version: 1, items, ...overrides };
+  return { id: randomUUID(), status: "confirmed", service_id: haircut, service_name: "Klasično šišanje + Brada", duration_minutes: 30, starts_at: new Date(start).toISOString(), ends_at: new Date(start + 30 * 60000).toISOString(), location_id: "10000000-0000-4000-8000-000000000002", location_name: "Neuzina", attendee_name: "UI7 druga osoba", version: 1, items, ...overrides };
 }
 function notice(reservation: Appointment, read: boolean, index: number): Notice {
-  return { id: randomUUID(), reservation_id: reservation.id, kind: "changed", message: `UI7 promena ${index}: dolazak je pomeren na 17:00–17:30, Neuzin.`, created_at: new Date(Date.parse(stamp) - index * 60000).toISOString(), read_at: read ? stamp : null, items, duration_minutes: 30 };
+  return { id: randomUUID(), reservation_id: reservation.id, kind: "changed", message: `UI7 promena ${index}: dolazak je pomeren na 17:00–17:30, Neuzina.`, created_at: new Date(Date.parse(stamp) - index * 60000).toISOString(), read_at: read ? stamp : null, items, duration_minutes: 30 };
 }
 async function showFixture(page: Page, state: { server_time: string; reservations: Appointment[]; notifications: Notice[] }, navigate = true) {
   await page.route("**/api/reservations", route => route.request().method() === "GET" ? route.fulfill({ json: state }) : route.abort());

@@ -109,7 +109,7 @@ test("pending exact request survives catalogue/profile failure and another lost 
     if (route.request().method() !== "POST") return route.continue();
     expect(route.request().postDataJSON()).toEqual(pending); writes++;
     if (writes === 1) return route.abort("failed");
-    return route.fulfill({ json: { reservation: { id: randomUUID(), service_name: "Sačuvane usluge", duration_minutes: 30, location_name: "Neuzin", starts_at: pending.start, ends_at: new Date(Date.parse(pending.start) + 30 * 60000).toISOString(), attendee_name: pending.attendee_name } } });
+    return route.fulfill({ json: { reservation: { id: randomUUID(), service_name: "Sačuvane usluge", duration_minutes: 30, location_name: "Neuzina", starts_at: pending.start, ends_at: new Date(Date.parse(pending.start) + 30 * 60000).toISOString(), attendee_name: pending.attendee_name } } });
   });
   try {
     await faults(["services", "locations", "profiles"]);

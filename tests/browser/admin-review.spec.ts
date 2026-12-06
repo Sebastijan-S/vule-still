@@ -62,7 +62,7 @@ test("confirmed count follows selected day/period and location without counting 
   await page.route("**/api/owner/reservations?**", route => {
     const date = new URL(route.request().url()).searchParams.get("from")!;
     return route.fulfill({ json: { server_time: `${date}T06:00:00Z`, reservations: [
-      ...["confirmed", "confirmed", "cancelled"].map((status, i) => ({ id: `fixture-${i}`, status, attendee_name: "Review fixture", service_name: "Brada", service_id: "fixture", duration_minutes: 10, starts_at: `${date}T1${i}:00:00Z`, ends_at: `${date}T1${i}:10:00Z`, location_id: i === 0 ? "10000000-0000-4000-8000-000000000002" : "10000000-0000-4000-8000-000000000001", location_name: i === 0 ? "Neuzin" : "Zrenjanin", version: 1 })),
+      ...["confirmed", "confirmed", "cancelled"].map((status, i) => ({ id: `fixture-${i}`, status, attendee_name: "Review fixture", service_name: "Brada", service_id: "fixture", duration_minutes: 10, starts_at: `${date}T1${i}:00:00Z`, ends_at: `${date}T1${i}:10:00Z`, location_id: i === 0 ? "10000000-0000-4000-8000-000000000002" : "10000000-0000-4000-8000-000000000001", location_name: i === 0 ? "Neuzina" : "Zrenjanin", version: 1 })),
     ] } });
   });
   await page.getByRole("button", { name: "Osveži pregled", exact: true }).click();
@@ -83,13 +83,13 @@ test("template save posts zero buffer; reload is offered only after a conflictin
   });
   await page.route("**/rest/v1/rpc/get_owner_schedule_template", route => route.fulfill({ json: latest }));
   await page.goto("/administrator/sablon");
-  await page.getByRole("button", { name: "Izmeni uobičajenu smenu — Neuzin, Ponedeljak", exact: true }).click();
+  await page.getByRole("button", { name: "Izmeni uobičajenu smenu — Neuzina, Ponedeljak", exact: true }).click();
   await page.getByLabel("Početak smene").fill("17:10");
   await page.getByRole("button", { name: "Primeni u šablonu", exact: true }).click();
   await page.getByRole("button", { name: "Sačuvaj uobičajenu nedelju", exact: true }).click();
   await expect(page.locator("main .form-success")).toContainText("Uobičajena nedelja je sačuvana");
   await expect(page.getByRole("button", { name: "Učitaj sačuvanu verziju", exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Izmeni uobičajenu smenu — Neuzin, Ponedeljak", exact: true }).click();
+  await page.getByRole("button", { name: "Izmeni uobičajenu smenu — Neuzina, Ponedeljak", exact: true }).click();
   await page.getByLabel("Početak smene").fill("17:20");
   await page.getByRole("button", { name: "Primeni u šablonu", exact: true }).click();
   await page.getByRole("button", { name: "Sačuvaj uobičajenu nedelju", exact: true }).click();

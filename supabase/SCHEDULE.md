@@ -16,13 +16,13 @@ Najnovija odluka menja stariji ugovor ispod: konfliktna objava se **odbija bez o
 
 Ovo je stanje **Vule-still-test**. Faza 7 je prošla stvarne paralelne zahteve u prethodnom nastavku; završni Chrome paket sada ima 12/12 prolaza. Vlasnik je kroz UI uneo rezervaciju i sačuvao konfliktan nacrt: objava je odbijena, rezervacija ostaje potvrđena i objavljeni snimak/revizija ostaju isti. Test zatim redovno otkazuje samo sopstveni sintetički termin i vraća originalni nacrt uz kontrolu revizije. Završno SQL poređenje potvrđuje isti sadržaj obe lokacije, pauze i razmak; revizije 50/26 ostaju kao istorija. [Migracije](DEPLOYMENT.md) se ne ponavljaju; [rezultati](tests/RESULTS.md) razlikuju izolovane i stvarne provere.
 
-Stanje 3. 11. 2026: raspored i javni `published_schedule` rade na **Vule-still-test** (`xfbjgxtgvlyndonhlupm`). Raniji zapis o HTTP 404 više nije aktuelan. Tekuća testna nedelja od 2. novembra je objavljena. Urednik ima dva nedeljna kalendara, Zrenjanin i Neuzin. Buduća produkcija `usokysukvtgtvrtxnjai` nije menjana ovim nastavkom.
+Stanje 3. 11. 2026: raspored i javni `published_schedule` rade na **Vule-still-test** (`xfbjgxtgvlyndonhlupm`). Raniji zapis o HTTP 404 više nije aktuelan. Tekuća testna nedelja od 2. novembra je objavljena. Urednik ima dva nedeljna kalendara, Zrenjanin i Neuzina. Buduća produkcija `usokysukvtgtvrtxnjai` nije menjana ovim nastavkom.
 
 SQL Editor ranije nije upisivao CLI istoriju migracija. Postojanje rasporeda i dostupnosti potvrđeno je stvarnim RPC/API testovima; nemoj ponavljati migracije bez pregleda stvarne šeme. Šema očekivana za ovaj checkpoint opisana je lokalnim migracijama `20261102210000_schedule_foundation.sql` i `20261102220000_availability_context.sql`.
 
 ## Ugovor podataka
 
-- `schedule_templates`: početnih šest dana, po dve smene dnevno; Zrenjanin 10–15 i Neuzin 17–20. Nedelja nema početni red. Šablon samo priprema nacrt.
+- `schedule_templates`: početnih šest dana, po dve smene dnevno; Zrenjanin 10–15 i Neuzina 17–20. Nedelja nema početni red. Šablon samo priprema nacrt.
 - `schedule_weeks`: ponedeljak po lokalnom datumu Srbije; privatni `draft` i javno objavljeni snimak `published`, odvojene revizije i razmaci između lokacija. Dan bez smene je neradni dan ili odsustvo. Pauze su intervali unutar smene. Vremena su minuti od lokalne ponoći, bez fiksnog UTC pomaka.
 - `prepare_schedule_week` pravi nacrt, `save_schedule_draft` traži očekivanu reviziju, `publish_schedule_week` atomskim upisom snima nacrt, a `published_schedule` vraća samo objavljene činjenice. Nema automatskog objavljivanja. Direktan pristup tabelama nije odobren browser ulogama; vlasničke funkcije proveravaju `app_private.is_admin()`.
 - Validacija odbija nepostojeću/neaktivnu lokaciju, datum van nedelje, preklop smena, nedovoljan razmak između lokacija, neispravnu pauzu i duplikat. Razmak može biti 0 ili pozitivan broj minuta.

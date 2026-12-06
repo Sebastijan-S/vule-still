@@ -21,7 +21,7 @@ test.afterAll(async () => { await ownerContext?.close(); });
 async function openCalendar(page: Page) {
   await page.goto("http://127.0.0.1:3100/raspored");
   await expect(page.getByRole("heading", { name: "Zrenjanin", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Neuzin", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Neuzina", exact: true })).toBeVisible();
 }
 for (const width of [360, 390, 1280]) test(`two weekly calendars and shift dialog at ${width}px`, async () => {
   const page = await ownerContext.newPage();

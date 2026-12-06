@@ -20,7 +20,7 @@ try{
   await db.query("update public.profiles set first_name='Test',last_name='Klijent',phone='+381641234567' where id=$1",[alice]);
   const {day,week}=(await db.query("with d as (select (clock_timestamp() at time zone 'Europe/Belgrade')::date+1 as day) select (case when extract(isodow from day)=7 then day+1 else day end)::text as day,date_trunc('week',case when extract(isodow from day)=7 then day+1 else day end)::date::text as week from d")).rows[0];
   const zr=(await db.query("select id from public.locations where slug='zrenjanin'")).rows[0].id;
-  const ne=(await db.query("select id from public.locations where slug='neuzin'")).rows[0].id;
+  const ne=(await db.query("select id from public.locations where slug='neuzina'")).rows[0].id;
   const svc=(await db.query("select * from public.services where duration_minutes=20 order by sort_order limit 1")).rows[0];
   const at=async(time)=>(await db.query("select ($1::date+$2::time) at time zone 'Europe/Belgrade' t",[day,time])).rows[0].t.toISOString();
   const t10=await at("10:00"),t1020=await at("10:20"),t1040=await at("10:40");

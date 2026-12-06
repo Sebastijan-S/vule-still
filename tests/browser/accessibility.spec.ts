@@ -99,7 +99,7 @@ test("attendee field error is linked, announced and focused before any mutation"
 });
 for(const width of [360,390,768,1280]) test(`dialog keyboard trap, field error and restored focus at ${width}px`,async({page})=>{
   await login(page,"owner");await page.setViewportSize({width,height:900});await page.goto("/administrator/sablon");
-  const opener=page.getByRole("button",{name:/^Izmeni uobičajenu smenu — Neuzin, Ponedeljak/});await opener.focus();await page.keyboard.press("Enter");
+  const opener=page.getByRole("button",{name:/^Izmeni uobičajenu smenu — Neuzina, Ponedeljak/});await opener.focus();await page.keyboard.press("Enter");
   const dialog=page.getByRole("dialog",{name:"Izmeni smenu",exact:true});await expect(dialog).toBeVisible();
   const close=dialog.getByRole("button",{name:"Zatvori izmenu smene",exact:true}),apply=dialog.getByRole("button",{name:"Primeni u šablonu",exact:true});
   await close.focus();await page.keyboard.press("Shift+Tab");await expect(apply).toBeFocused();await page.keyboard.press("Tab");await expect(close).toBeFocused();

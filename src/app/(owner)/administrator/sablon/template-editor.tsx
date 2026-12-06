@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { ShiftDialog, type Shift } from "../../raspored/schedule-editor";
+import { defaultShiftMinutes, ShiftDialog, type Shift } from "../../raspored/schedule-editor";
 
 type Entry = Omit<Shift, "date"> & { weekday: number };
 export type Template = { entries: Entry[]; revision: number; travel_gap_minutes: number };
@@ -43,7 +43,7 @@ export function TemplateEditor({ locations, initial }: { locations: { id: string
   }
   function edit(weekday: number, location: { id: string; name: string }) {
     const index = entries.findIndex(e => e.weekday === weekday && e.location_id === location.id);
-    const entry = index < 0 ? { weekday, location_id: location.id, start_minute: location.name === "Neuzin" ? 1020 : 600, end_minute: location.name === "Neuzin" ? 1200 : 900, breaks: [] } : entries[index];
+    const entry = index < 0 ? { weekday, location_id: location.id, ...defaultShiftMinutes(location.id), breaks: [] } : entries[index];
     setEditing({ index: index < 0 ? null : index, weekday, shift: { date: `2000-01-${String(weekday + 2).padStart(2, "0")}`, location_id: entry.location_id, start_minute: entry.start_minute, end_minute: entry.end_minute, breaks: entry.breaks } });
   }
   return <><p className="eyebrow">PODRAZUMEVANI RASPORED</p><h1>Uobičajena <em>nedelja.</em></h1><p className="notice">Promena šablona ne menja postojeće nacrte ni objavljene nedelje. Konkretne promene i objavu uradi kroz „Radno vreme“.</p>

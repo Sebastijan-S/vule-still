@@ -17,12 +17,13 @@ try {
   await db.exec(await readFile(new URL("./auth-fixture.sql", import.meta.url), "utf8"));
   const dir = new URL("../migrations/", import.meta.url);
   for (const name of (await readdir(dir)).filter(n => n.endsWith(".sql")).sort()) await db.exec(await readFile(new URL(name, dir), "utf8"));
-  await check("updated catalogue and reversible Neuzin-only booking gate", async () => {
+  await check("updated catalogue and reversible Neuzina-only booking gate", async () => {
     const services = (await db.query("select slug,name,duration_minutes from public.services")).rows;
     for (const [slug, minutes] of [["sisanje-i-brada", 30], ["brada", 10], ["tretman-toplim-peskirom", 20], ["oblikovanje-obrva-britvom", 10]]) assert.equal(services.find(s => s.slug === slug).duration_minutes, minutes);
     assert.equal(services.find(s => s.slug === "tretman-toplim-peskirom").name, "Sređivanje brade sa toplim peškirom");
-    assert.deepEqual((await db.query("select slug,booking_enabled,is_active from public.locations order by slug")).rows, [
-      { slug: "neuzin", booking_enabled: true, is_active: true }, { slug: "zrenjanin", booking_enabled: false, is_active: true },
+    assert.deepEqual((await db.query("select slug,name,booking_enabled,is_active from public.locations order by slug")).rows, [
+      { slug: "neuzina", name: "Neuzina", booking_enabled: true, is_active: true },
+      { slug: "zrenjanin", name: "Zrenjanin", booking_enabled: false, is_active: true },
     ]);
   });
   for (const user of [owner, phoneGuest, emailGuest, duplicateContact, unverified]) {
@@ -34,7 +35,7 @@ try {
   await db.query("insert into public.admin_memberships(user_id) values($1)", [owner]);
   for (const user of [phoneGuest, duplicateContact]) await as(user, () => db.query("update public.profiles set first_name='Test',last_name='Gost',phone='+381641234567' where id=$1", [user]));
   await as(emailGuest, () => db.query("update public.profiles set first_name='Mejl',last_name='Gost',contact_email='guest@example.invalid' where id=$1", [emailGuest]));
-  const ne = (await db.query("select id from public.locations where slug='neuzin'")).rows[0].id;
+  const ne = (await db.query("select id from public.locations where slug='neuzina'")).rows[0].id;
   const zr = (await db.query("select id from public.locations where slug='zrenjanin'")).rows[0].id;
   const svc = (await db.query("select * from public.services where slug='sisanje-i-brada'")).rows[0];
   const day = (await db.query("select ((now() at time zone 'Europe/Belgrade')::date+1)::text as day")).rows[0].day;

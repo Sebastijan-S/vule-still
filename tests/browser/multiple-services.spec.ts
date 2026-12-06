@@ -101,7 +101,7 @@ test("multi-service API races, exact-key retry, saved item views, movement and s
     expect((await ownerPage.request.post("/api/owner/reservations",{headers,data:{...invalid,operation:"create",name:tag}})).status()).toBe(400);
     // Clear controlled visits, then prove the existing single-service UI still works.
     for(const row of (await rpc("get_owner_reservations",{p_from:date,p_to:date})).reservations.filter((r:{attendee_name:string;status:string})=>r.attendee_name.startsWith(tag)&&r.status==="confirmed")) await rpc("owner_cancel_reservation",{p_request_key:randomUUID(),p_reservation:row.id});
-    await page.goto("/rezervacija?lokacija=neuzin&usluga=brada");
+    await page.goto("/rezervacija?lokacija=neuzina&usluga=brada");
     await page.getByLabel("Datum",{exact:true}).fill(date);
     await page.locator(".slot-options input[type=radio]").first().click();await page.getByRole("button",{name:"Pregled rezervacije",exact:true}).click();
     await page.getByLabel("Druga osoba",{exact:true}).check();await page.getByLabel("Ime osobe koja dolazi",{exact:true}).fill(`${tag} legacy`);

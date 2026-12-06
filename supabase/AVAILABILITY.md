@@ -36,13 +36,13 @@ Koristi se `Europe/Belgrade`, bez fiksnog UTC pomaka. DST preskočene lokalne gr
 | --- | --- | --- |
 | Zrenjanin 10–15, bez prekida | 20 min | 15 početaka, 10:00…14:40 |
 | Zrenjanin 10–15, bez prekida | 40 min | 7 početaka, 10:00…14:00 |
-| Neuzin 17–20, bez prekida | 40 min | 17:00, 17:40, 18:20, 19:00 |
+| Neuzina 17–20, bez prekida | 40 min | 17:00, 17:40, 18:20, 19:00 |
 | Zrenjanin, zauzeto/pauza 10:40–11:00 | 40 min | 10:00, pa 11:00, 11:40…14:20 |
 | Danas 10:10, rad 10–15 | 20 min | Prvi dozvoljeni početak 10:40 |
 
 `npm.cmd run test:availability`: 14 grupa provera, uključujući PRD primere, granice, pauze, uniju zauzeća, putovanje preko ponoći, DST i drugu vremensku zonu uređaja. `npm.cmd --prefix supabase/tests test`: 80 izolovanih SQL provera, od kojih 6 proverava kontekst dostupnosti i privatnost intervala. Auth u SQL testovima je fixture; stvarni API se proverava odvojeno.
 
-`node --env-file=.env.test.local scripts/check-availability-live.mjs`: stvarni anonimni Supabase RPC i lokalni Next.js API za obe lokacije i obe dužine. Dana 3. 11. proveren je objavljeni 4. novembar: Zrenjanin 15/7, Neuzin 9/4 početaka za 20/40 min. Skripta samo čita i ne šalje mejl. Primeri sa zauzećem, ekstremnim vremenom i DST koriste izolovane fixtures; nisu unošeni stvarni termini klijenata.
+`node --env-file=.env.test.local scripts/check-availability-live.mjs`: stvarni anonimni Supabase RPC i lokalni Next.js API za obe lokacije i obe dužine. Dana 3. 11. proveren je objavljeni 4. novembar: Zrenjanin 15/7, Neuzina 9/4 početaka za 20/40 min. Skripta samo čita i ne šalje mejl. Primeri sa zauzećem, ekstremnim vremenom i DST koriste izolovane fixtures; nisu unošeni stvarni termini klijenata.
 
 ## Istorijska kontrolna lista pre faze 7 — sada integrisano uz odbijanje konflikta
 

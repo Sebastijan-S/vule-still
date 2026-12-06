@@ -47,7 +47,7 @@ Svaka migracija ima transakciju. Ako klijent ostane u neuspešnoj transakciji po
 | --- | --- | --- |
 | `profiles` | `id`, ime, prezime, telefon, `booking_blocked`, vremenske oznake | `id` je ID iz `auth.users`; nepotpun profil je dozvoljen do rezervacije |
 | `admin_memberships` | Jedan zapis, `user_id`, vreme dodele | FK na `auth.users`; ograničenje dozvoljava najviše jednog admina |
-| `locations` | ID, slug, naziv, adresa, telefon, redosled, aktivnost | Početno Zrenjanin i Neuzin; stvarni kontakti još nisu dostavljeni |
+| `locations` | ID, slug, naziv, adresa, telefon, redosled, aktivnost | Početno Zrenjanin i Neuzina; stvarni kontakti još nisu dostavljeni |
 | `staff` | ID zajedničkog resursa, opciono ime, vremenske oznake | Najviše jedan frizer; nije vezan za životni ciklus admin naloga |
 | `services` | ID, slug, naziv, kategorija, trajanje, redosled, aktivnost | Kategorije `standard` i `premium`; trajanje je pozitivan umnožak od 10 minuta |
 

@@ -141,7 +141,7 @@ test("moving a confirmed visit offers a different date without suggesting a serv
   await loginOwner(page);
   const date = addCalendarDays(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Belgrade", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()), 2);
   const start = new Date(localMinuteInstants(date, 960)[0]).toISOString();
-  const row = { id: randomUUID(), status: "confirmed", location_id: "10000000-0000-4000-8000-000000000002", location_name: "Neuzin", service_id: beard, service_name: "Sačuvana kombinacija", duration_minutes: 30, starts_at: start, ends_at: new Date(Date.parse(start) + 30 * 60000).toISOString(), attendee_name: "UI6 bez stvarnog upisa", version: 1, user_id: null, phone: null, items: [{ service_id: beard, service_name: "Sačuvana nega", duration_minutes: 30, position: 1 }] };
+  const row = { id: randomUUID(), status: "confirmed", location_id: "10000000-0000-4000-8000-000000000002", location_name: "Neuzina", service_id: beard, service_name: "Sačuvana kombinacija", duration_minutes: 30, starts_at: start, ends_at: new Date(Date.parse(start) + 30 * 60000).toISOString(), attendee_name: "UI6 bez stvarnog upisa", version: 1, user_id: null, phone: null, items: [{ service_id: beard, service_name: "Sačuvana nega", duration_minutes: 30, position: 1 }] };
   await page.route("**/api/owner/reservations?**", route => route.fulfill({ json: { server_time: new Date().toISOString(), reservations: [row] } }));
   await page.route("**/api/owner/availability?**", route => route.fulfill({ json: { reason: "insufficient_duration", schedule_revision: 1, slots: [] } }));
   let writes = 0;

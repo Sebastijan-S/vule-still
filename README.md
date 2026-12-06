@@ -6,7 +6,7 @@
 
 **Aktuelno, 25.11.2026 — UI korak 1:** Premium ponuda je privremeno povučena na Vule-still-test kroz postojeće `services.is_active`. Nova zakazivanja nude četiri standardne usluge; svih sedam kataloških redova i istorija ostaju sačuvani. Stari premium linkovi/nacrti vraćaju na dostupne opcije uz objašnjenje. Zahtev nepoznatog ishoda i dalje se proverava istim ključem. Prazne grupe se ne prikazuju. Lokalni pregled ovog koraka: **http://127.0.0.1:3100** (`npm.cmd run dev:test`); port 3000 trenutno koristi druga aplikacija. Više usluga po dolasku ostaje za korake 2 i 3 [UI plana](docs/PLAN-UI-I-VISE-USLUGA.md).
 
-**Aktuelno, 14.11.2026:** Klijenti ulaze telefonom ili mejlom bez lozinke/kodova. Primenjena su nova trajanja četiri usluge i nove rezervacije samo za Neuzin; Zrenjanin ostaje za kasnije. Detalji, Supabase Auth opcija potrebna za pokretanje i granice sesije gosta: [potvrđene izmene](docs/IZMENE-2026-11-14.md). Ovaj dodatak ima prednost nad istorijskim opisom test prijave ispod. `npm.cmd run dev` pokreće test aplikaciju na http://127.0.0.1:3000; `npm.cmd run dev:test` koristi port 3100. Administracija je na `/administrator`.
+**Aktuelno, 14.11.2026:** Klijenti ulaze telefonom ili mejlom bez lozinke/kodova. Primenjena su nova trajanja četiri usluge i nove rezervacije samo za Neuzinu; Zrenjanin ostaje za kasnije. Detalji, Supabase Auth opcija potrebna za pokretanje i granice sesije gosta: [potvrđene izmene](docs/IZMENE-2026-11-14.md). Ovaj dodatak ima prednost nad istorijskim opisom test prijave ispod. `npm.cmd run dev` pokreće test aplikaciju na http://127.0.0.1:3000; `npm.cmd run dev:test` koristi port 3100. Administracija je na `/administrator`.
 
 Next.js + TypeScript aplikacija sa Supabase bazom. Faze 1–6 su završene za testni obim, a faze 7–10 su spremne za korisnički pregled: atomske rezervacije, kompletan korisnički tok, Moji termini/obaveštenja i zasebna administracija. Faza 10 ima direktan ulaz, svoje zaglavlje/navigaciju i urednik uobičajene nedelje. Završne provere: **15/15 Google Chrome, 122 izolovane SQL, 23 lokalne, build i lint**, uz nove stvarne template integracione provere. Raniji dokazi su sačuvani. Korisničko prihvatanje nije evidentirano. Razvoj koristi samo Vule-still-test; nema produkcione objave. Prijava telefonom i lozinkom ostaje za poseban završni blok pre produkcije; sada je aktivan postojeći testni imejl + lozinka bez potvrde.
 
@@ -73,7 +73,7 @@ Faza 11 (izuzetna kasna otkazivanja, grupne promene, blokiranje, usluge i audit 
 
 ## Trenutni obim
 
-Baza test projekta sadrži aktivnost/sesije, nacrte/objavljene nedelje, pune rezervacije, obaveštenja, audit i ključeve ponavljanja. Katalog sadrži Zrenjanin, Neuzin, jednog frizera i sedam usluga. Direktni browser upisi nisu dozvoljeni: kontrolisani RPC-ovi proveravaju sesiju, vlasništvo/ulogu, vreme, dostupnost i integritet. Dostupnost ne predstavlja potvrdu termina.
+Baza test projekta sadrži aktivnost/sesije, nacrte/objavljene nedelje, pune rezervacije, obaveštenja, audit i ključeve ponavljanja. Katalog sadrži Zrenjanin, Neuzinu, jednog frizera i sedam usluga. Direktni browser upisi nisu dozvoljeni: kontrolisani RPC-ovi proveravaju sesiju, vlasništvo/ulogu, vreme, dostupnost i integritet. Dostupnost ne predstavlja potvrdu termina.
 
 Projekat `usokysukvtgtvrtxnjai` ostaje buduća produkcija. Sve aktuelne sintetičke Auth/API provere koriste `xfbjgxtgvlyndonhlupm`. Izolovani SQL testovi rade u memoriji bez Dockera. Istorija starijih SQL Editor primena nije CLI istorija migracija: pregledati šemu pre ponavljanja migracija.
 

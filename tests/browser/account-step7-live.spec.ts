@@ -29,7 +29,7 @@ for (const kind of ["phone", "email"]) test(`UI7 live ${kind}: multi-service fir
     await page.getByRole("checkbox", { name: "Brada 10 min", exact: true }).check();
     await page.getByRole("button", { name: "Izaberi vreme", exact: true }).click();
     await page.getByLabel("Datum", { exact: true }).fill(date);
-    await expect(page.getByRole("radio").first(), "A published Neuzin shift with a free 30-minute interval is required").toBeVisible();
+    await expect(page.getByRole("radio").first(), "A published Neuzina shift with a free 30-minute interval is required").toBeVisible();
     await page.getByRole("radio").first().check();
     await page.getByRole("button", { name: "Pregled rezervacije", exact: true }).click();
     await page.getByRole("link", { name: "Prijavi se i nastavi", exact: true }).click();

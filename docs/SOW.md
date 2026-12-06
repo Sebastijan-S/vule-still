@@ -70,7 +70,7 @@ Ovo je početni logički model. Konačne kolone i indeksi nastaju u fazi baze.
 | profiles | Ime, prezime, telefon i stanje zabrane, vezano za user ID |
 | admin_memberships | Ovlašćeni vlasnik; nema samostalnog upisa korisnika u ovu tabelu |
 | account_activity / session_access | Aktivnost naloga i opoziv pristupa posle neaktivnosti |
-| locations | Zrenjanin i Neuzin, javni podaci i aktivnost |
+| locations | Zrenjanin i Neuzina, javni podaci i aktivnost |
 | staff | Jedan frizer kao zajednički resurs |
 | services | Zajednička ponuda, trajanje, kategorija, redosled i aktivnost |
 | weekly_templates | Početni ponavljajući raspored za pripremu nedelja |

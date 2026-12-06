@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("catalogue has revised durations and only Neuzin can be booked", async ({ page }) => {
+test("catalogue has revised durations and only Neuzina can be booked", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".service-row").filter({ hasText: "Šišanje i brada" })).toContainText("30 min");
   await expect(page.locator(".service-row").filter({ hasText: /^\d+Brada/ })).toContainText("10 min");
@@ -10,7 +10,7 @@ test("catalogue has revised durations and only Neuzin can be booked", async ({ p
   await expect(zr).toContainText("Zrenjanin rezervacije uskoro");
   await expect(zr.getByRole("link")).toHaveCount(0);
   await page.goto("/rezervacija?lokacija=zrenjanin");
-  await expect(page.getByText("Lokacija: Neuzin", { exact: true })).toBeVisible();
+  await expect(page.getByText("Lokacija: Neuzina", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: /Zrenjanin/ })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Usluge", exact: true })).toBeVisible();
   await expect(page.locator(".booking-options .booking-option")).toHaveCount(4);
