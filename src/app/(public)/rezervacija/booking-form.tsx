@@ -8,8 +8,9 @@ import { BookingDataRecovery } from "@/components/data-recovery";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { addCalendarDays } from "@/lib/availability";
-import { parseConfirmation, type ServiceSnapshot } from "@/lib/booking";
+import { bookingFailure, parseConfirmation, type ServiceSnapshot } from "@/lib/booking";
 import { bookingNavigation } from "@/lib/booking-navigation";
+import { createBookingRequestKey } from "@/lib/booking-request-key";
 import { dateLabel, timeLabel, offsetLabel, postBooking, businessDate, type Appointment } from "@/lib/appointment-display";
 
 type Location = { id: string; slug: string; name: string };
@@ -96,10 +97,12 @@ export function BookingForm({ locations, services, user, today, initial, catalog
   useEffect(() => {
     if (!ready || pending || catalogueUnavailable || !location || !selection.length) return;
     const controller = new AbortController();
-    Promise.resolve().then(() => { if (!controller.signal.aborted) { setLoading(true); setAvailable(null); setAvailabilityFailure(null); } });
-    fetch(`/api/availability?${queryString}`, { cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) })
+    let active = true;
+    const timer = setTimeout(() => controller.abort(), 15000);
+    Promise.resolve().then(() => { if (active) { setLoading(true); setAvailable(null); setAvailabilityFailure(null); } });
+    fetch(`/api/availability?${queryString}`, { cache: "no-store", signal: controller.signal })
       .then(async response => { const body = await response.json(); if (!response.ok || !Array.isArray(body.slots) || typeof body.reason !== "string") throw new Error("Availability unavailable"); return body as Availability; })
-      .then(data => { if (!controller.signal.aborted) {
+      .then(data => { if (active) {
         if (data.reason === "inactive_service") { setStart(""); setStep(1); setNeedsReview(true); setNotice(withdrawnMessage); router.refresh(); return; }
         const expected: ServiceSnapshot[] = JSON.parse(catalogueSnapshot);
         if (data.items && (data.items.length !== expected.length || data.items.some(item => !expected.some(s => s.service_id === item.service_id && s.service_name === item.service_name && s.duration_minutes === item.duration_minutes)))) {
@@ -111,9 +114,9 @@ export function BookingForm({ locations, services, user, today, initial, catalog
           return current;
         });
       } })
-      .catch(() => { if (!controller.signal.aborted) { setAvailable(null); setAvailabilityFailure(queryString); } })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
+      .catch(() => { if (active) { setAvailable(null); setAvailabilityFailure(queryString); } })
+      .finally(() => { clearTimeout(timer); if (active) setLoading(false); });
+    return () => { active = false; clearTimeout(timer); controller.abort(); };
   }, [queryString, catalogueSnapshot, selection.length, location, ready, reload, pending, router, catalogueUnavailable]);
   const selectedLocation = locations.find(l => l.id === location);
   const items: ServiceSnapshot[] = pending ? "services" in pending ? pending.expected_items
@@ -132,12 +135,9 @@ export function BookingForm({ locations, services, user, today, initial, catalog
     let request = pending;
     try {
       if (!request) {
-        const response = await fetch(`/api/availability?${queryString}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
-        const fresh = await response.json();
-        if (!response.ok) throw new Error(fresh.error);
-        if (fresh.reason === "inactive_service") { setStart(""); setStep(1); setNeedsReview(true); setNotice(withdrawnMessage); router.refresh(); return; }
-        if (!fresh.slots.some((s: { start: string }) => s.start === start)) { setStart(""); setStep(2); setReload(n => n + 1); setError("Ovaj termin je upravo zauzet ili je raspored promenjen. Izaberi drugi slobodan termin."); return; }
-        request = { request_key: crypto.randomUUID(), location, services: items.map(item => item.service_id), start, schedule_revision: fresh.schedule_revision, expected_items: items, expected_duration: total, attendee_name: other ? attendee.trim() : null };
+        if (!available) return;
+        // The database checks this reviewed revision and the slot together when it writes.
+        request = { request_key: createBookingRequestKey(), location, services: items.map(item => item.service_id), start, schedule_revision: available.schedule_revision, expected_items: items, expected_duration: total, attendee_name: other ? attendee.trim() : null };
         setPending(request); try { sessionStorage.setItem(pendingKey, JSON.stringify(request)); } catch {}
       }
       const response = await postBooking("/api/reservations", request);
@@ -146,12 +146,15 @@ export function BookingForm({ locations, services, user, today, initial, catalog
         if (!response.retry_same_key) {
           clearPending();
           if (response.error === messages.inactive_service) { setStart(""); setStep(1); setNeedsReview(true); setNotice(withdrawnMessage); router.refresh(); }
+          else if (response.error === bookingFailure("SLOT_TAKEN").error || response.error === bookingFailure("SCHEDULE_CHANGED").error) {
+            setStart(""); setStep(2); refreshAvailability();
+          }
           else if (response.status === 409) { setStart(""); setStep(1); setNeedsReview(true); setNotice("Pregledaj usluge i ponovo izaberi vreme."); setReload(n => n + 1); router.refresh(); }
         }
         return;
       }
       setSuccess(response.reservation); clearPending(); try { sessionStorage.removeItem(draftKey); } catch {}
-    } catch { setError(request ? "Ishod potvrde još nije poznat. Proveri isti zahtev dugmetom ispod; nemoj zakazivati novi termin dok ne proveriš Moje termine." : "Dostupnost trenutno ne može da se proveri. Pokušaj ponovo."); }
+    } catch { setError(request ? "Ishod potvrde još nije poznat. Proveri isti zahtev dugmetom ispod; nemoj zakazivati novi termin dok ne proveriš Moje termine." : "Slanje rezervacije nije započeto. Pokušaj ponovo."); }
     finally { submitting.current = false; setBusy(false); }
   }
   if (success) return <section ref={panel} className="booking-panel" aria-label="Potvrđena rezervacija"><p className="eyebrow">REZERVACIJA JE POTVRĐENA</p><h2>Vidimo se <em>uskoro.</em></h2><dl className="appointment-facts"><div><dt>Usluge</dt><dd>{success.service_name} · {success.duration_minutes} min</dd></div><div><dt>Lokacija</dt><dd>{success.location_name ?? selectedLocation?.name}</dd></div><div><dt>Termin</dt><dd>{dateLabel(success.starts_at)} · {timeLabel(success.starts_at)}–{timeLabel(success.ends_at)} ({offsetLabel(success.starts_at)})</dd></div><div><dt>Osoba</dt><dd>{success.attendee_name}</dd></div></dl><AppointmentServices items={success.items} total={success.duration_minutes} /><p>Potvrda je sačuvana u aplikaciji. Obaveštenja vidiš kada otvoriš Moje termine; ne šaljemo booking mejlove.</p><Link className="button" href="/moji-termini">Moji termini</Link></section>;

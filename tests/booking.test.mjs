@@ -1,8 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createBookingRequestKey } from "../src/lib/booking-request-key.ts";
 import { parseConfirmation,parseCancellation,bookingFailure,parseServiceSelection,parseServiceIds } from "../src/lib/booking.ts";
 const uuid="73000000-0000-4000-8000-000000000001";
 const valid={request_key:uuid,location:uuid,service:uuid,start:"2026-11-04T09:00:00.000Z",schedule_revision:1,expected_service_name:"Test",expected_duration:20};
+test("a browser without randomUUID can prepare distinct valid booking confirmations", t => {
+  const original = Object.getOwnPropertyDescriptor(crypto, "randomUUID");
+  Object.defineProperty(crypto, "randomUUID", { value: undefined, configurable: true });
+  t.after(() => {
+    if (original) Object.defineProperty(crypto, "randomUUID", original);
+    else Reflect.deleteProperty(crypto, "randomUUID");
+  });
+  const key = createBookingRequestKey();
+  assert.match(key, /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);
+  assert.equal(parseConfirmation({ ...valid, request_key: key }).request_key, key);
+  assert.notEqual(createBookingRequestKey(), key);
+});
 test("confirmation only accepts the public selection contract, not client authority",()=>{
   assert.deepEqual(parseConfirmation({...valid,user_id:uuid,duration_minutes:1,booking_blocked:false}),{...valid,attendee_name:null});
   assert.equal(parseConfirmation({...valid,attendee_name:"  Druga osoba  "}).attendee_name,"Druga osoba");

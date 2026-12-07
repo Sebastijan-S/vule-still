@@ -12,7 +12,13 @@ export const dateLabel = (value: string) => new Intl.DateTimeFormat("sr-Latn-RS"
 export const timeLabel = (value: string) => new Intl.DateTimeFormat("sr-Latn-RS", { timeZone: "Europe/Belgrade", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(value));
 export const offsetLabel = (value: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Belgrade", timeZoneName: "shortOffset" }).formatToParts(new Date(value)).find(p => p.type === "timeZoneName")?.value;
 export async function postBooking(path: string, body: unknown) {
-  const response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
-  const data = await response.json();
-  return { ok: response.ok, status: response.status, ...data };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: controller.signal });
+    const data = await response.json();
+    return { ok: response.ok, status: response.status, ...data };
+  } finally {
+    clearTimeout(timer);
+  }
 }
